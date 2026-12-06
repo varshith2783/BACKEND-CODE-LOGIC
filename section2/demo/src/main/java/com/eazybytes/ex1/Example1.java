@@ -7,7 +7,9 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 public class Example1 {
 
     static void main() {
-
+// We add "vehicle1" so that there is no ambiguity and to avoid [NoUniqueBeanDefinitionException] 
+// We can also add @Primary under the bean that u want to call in case of ambiguity 
+        
         var context = new AnnotationConfigApplicationContext(ProjectConfig.class);
         var veh = context.getBean("vehicle1", Vehicle.class);
         System.out.println("Vehicle name from Spring Context is: " + veh.getName());
